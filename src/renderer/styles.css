@@ -282,3 +282,8 @@ body {
   background: #5a2330;
   color: #ffd6e0;
 }
+
+/* Axiom Persona theme */
+:root{--bg:#080e18;--bg-soft:#101e2d;--panel:#0e1724;--accent:#63e3d2;--accent-2:#8da8ff;--text:#e6eef7;--muted:#9caec2;--user:#203b49;--assistant:#172637}
+.stage{background:radial-gradient(ellipse at 50% 45%,#263b50 0%,#101b2a 48%,#080e18 85%)}
+.persona-brand{position:absolute;top:20px;left:20px;display:grid;gap:5px;pointer-events:none}.persona-brand strong{letter-spacing:3px;font-size:15px}.persona-brand span,.persona-status{font-size:10px;letter-spacing:2px;color:var(--accent)}.persona-status{position:absolute;bottom:16px;left:20px;padding:9px 12px;background:#0a1420d9;border:1px solid #33475c;border-radius:8px;pointer-events:none}.settings-btn{width:auto;padding:0 16px;border-radius:8px;font-size:13px}.chat-input .send,.primary{color:#071713}.bubble{border:1px solid #ffffff0d}.chat-panel{border-top:1px solid #33475c}button:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
