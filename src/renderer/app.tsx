@@ -19,10 +19,12 @@ export function App() {
   const [models, setModels] = useState<string[]>([])
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [expression, setExpression] = useState<string>('neutral')
 
   // When a reply finishes: strip the emotion tag, play the expression, speak it.
   const onReplyComplete = useCallback((raw: string) => {
     const { text, emotion } = parseEmotion(raw)
+    setExpression(emotion)
     live2dRef.current?.playEmotion(emotion)
     ttsRef.current?.speak(text, settingsRef.current)
   }, [])
@@ -79,8 +81,10 @@ export function App() {
     <div className="app">
       <main className="main">
         <Live2DStage onReady={handleReady} />
+        <div className="persona-brand"><strong>AXIOM / PERSONA</strong><span>LOCAL AI COMPANION</span></div>
+        <div className="persona-status" role="status">{chat.isStreaming ? 'GENERATING' : 'EXPRESSION: ' + expression.toUpperCase()}</div>
         <button className="settings-btn" onClick={() => setDrawerOpen(true)} title="Settings">
-          ⚙
+          Settings
         </button>
       </main>
 
